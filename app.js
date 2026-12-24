@@ -32,13 +32,13 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\{(\d+)
 const pct = x => Math.round(100 * x);
 function wilson(k, n) { const z = 1.959964, p = k / n, d = 1 + z * z / n, c = (p + z * z / 2 / n) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / 4 / n / n) / d; return [c - h, c + h]; }
 
-const host = $('#revs'), bars = [];
+const host = $('#revs'), bars = [], docs = [];
 for (const [id, m] of Object.entries(REV)) {
   const mine = rows.map((r, i) => i).filter(i => pairOf(rows[i]) === id); if (!mine.length) continue;
   const silent = mine.filter(i => 'PN'.includes(rows[i][2])).length, none = rows[mine[0]][2] === '-';
   const el = document.createElement('section'); el.className = 'rev';
   el.innerHTML = `<div class="rh"><h3>${m[0]} <span>${m[2]} to ${m[3]}${m[4] ? ', ' + m[4] : ''}</span></h3><p>${none ? 'no account found' : `${pct(silent / mine.length)}% silent`}</p></div><div class="bars" role="group" aria-label="${m[0]}, ${m[2]} to ${m[3]}, ${mine.length} material changes"></div>`;
-  const row = el.lastChild;
+  const row = el.lastChild; if (!none) docs.push([el.querySelector('.rh p'), mine]);
   for (const i of mine) {
     const r = rows[i], n = Math.max((r[3] || '').length, (r[4] || '').length), b = document.createElement('button');
     b.type = 'button'; b.className = 'b ' + cls(r[2]); b.tabIndex = -1; b.dataset.i = i;
@@ -105,6 +105,10 @@ function filter(f) {
   live = []; rows.forEach((r, i) => { const on = hit(r); bars[i].classList.toggle('off', !on); if (on) live.push(i); });
   const told = live.filter(i => rows[i][2] !== '-'), k = told.filter(i => rows[i][2] !== 'T').length, [lo, hi] = wilson(k, told.length);
   $('#tally').textContent = `${k} of ${told.length} are silent under the strict rate, ${pct(k / told.length)}% (95% CI ${pct(lo)} to ${pct(hi)}). ${live.length - told.length} more come from xAI, for which we found no account.`;
+  docs.forEach(([p, mine]) => { // beside each document, a share for all changes and a count for a selection
+    const on = mine.filter(i => hit(rows[i])), n = on.filter(i => rows[i][2] !== 'T').length;
+    p.textContent = f === 'all' ? `${pct(n / on.length)}% silent` : on.length ? `${n} of ${on.length} silent` : 'none';
+  });
   if (!live.includes(cur)) read(live[0]);
 }
 $$('#filter input').forEach(i => i.addEventListener('change', () => filter(i.value)));
