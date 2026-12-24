@@ -86,13 +86,13 @@
     <p>Each bar is one material change, in the order of the document and scaled to the length of its passage. Select a bar to read both versions beside the account.</p>
   </div>
   <div class="tools">
-    <fieldset id="filter">
-      <legend>Show</legend>
+    <div id="filter" role="radiogroup" aria-labelledby="show">
+      <p id="show">Show</p>
       <label><input type="radio" name="f" value="all" checked><span>all changes</span></label>
       <label><input type="radio" name="f" value="WXL"><span>weakened, removed or relocated</span></label>
       <label><input type="radio" name="f" value="S"><span>strengthened</span></label>
       <label><input type="radio" name="f" value="A"><span>added</span></label>
-    </fieldset>
+    </div>
     <p id="tally" aria-live="polite">252 of 392 are silent under the strict rate, 64% (95% CI 59 to 69).</p>
   </div>
   <div class="ledger">

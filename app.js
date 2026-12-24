@@ -28,7 +28,7 @@ const DID = { W: 'Weakened', X: 'Removed', L: 'Relocated', S: 'Strengthened', A:
 const CODE = { T: 'Spelled out in the account', P: 'Topic only', N: 'Not mentioned in the account', '-': 'No account found' };
 const rows = window.LEDGER || [], pairOf = r => r[0].slice(0, r[0].lastIndexOf('-'));
 const cls = s => s === '-' ? 'o' : s;
-const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\{(\d+)\}/g, '<sup>$1</sup>').replace(/\s*•/g, '<br>•');
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\b[A-Z]{2,}-\d+\b/g, '<span class="nb">$&</span>').replace(/\{(\d+)\}/g, '<sup>$1</sup>').replace(/\s*•/g, '<br>•');
 const pct = x => Math.round(100 * x);
 function wilson(k, n) { const z = 1.959964, p = k / n, d = 1 + z * z / n, c = (p + z * z / 2 / n) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / 4 / n / n) / d; return [c - h, c + h]; }
 
