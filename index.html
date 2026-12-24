@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silent Revision: Measuring Undisclosed Change in the Safety Frameworks of Frontier AI Developers</title>
+<meta name="description" content="When frontier AI developers revise their safety frameworks, 64% of the material changes cannot be identified from the developer's own account, including 30% that it leaves out even by topic. Read all 480 changes. Paper by Louis Yiven Zhu, University of Oxford.">
+<link rel="canonical" href="https://louisyzhu.github.io/frontier-safety-framework-corpus/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Silent Revision: Measuring Undisclosed Change in the Safety Frameworks of Frontier AI Developers">
+<meta property="og:description" content="64% of the material changes to frontier AI safety frameworks cannot be identified from the developer's own account, including 30% that it leaves out even by topic.">
+<meta property="og:url" content="https://louisyzhu.github.io/frontier-safety-framework-corpus/">
+<meta property="og:image" content="https://louisyzhu.github.io/frontier-safety-framework-corpus/media/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/libertinus-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wide">
+  <div>
+    <h1>Silent Revision</h1>
+    <p class="sub">Measuring Undisclosed Change in the Safety Frameworks of Frontier AI Developers</p>
+  </div>
+  <div class="by">
+    <p><a href="https://louisyzhu.github.io/">Louis Yiven Zhu</a><br>Oxford Internet Institute<br>University of Oxford<br>November 2026</p>
+    <nav aria-label="Paper links">
+      <a href="https://arxiv.org/abs/2609.08789">Paper</a>
+      <a href="https://github.com/louisyzhu/frontier-safety-framework-corpus">Corpus and code</a>
+      <a href="#cite">Cite</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="wide" aria-label="Main result">
+  <p class="lead">Developers of frontier AI models publish safety frameworks and revise them. A revision often comes with an account of what changed. We set each pair of versions side by side, list every change to a commitment, and ask which of those changes a reader could learn from the account alone. For 64% of them the reader could not. That figure includes 30% for which the account leaves out even the topic.</p>
+  <figure class="case">
+    <div>
+      <blockquote id="case" data-view="marked"><del>Every six</del><span> </span><ins>At least every twelve</ins> months, we will have an explicit discussion on how this framework may need to be improved.</blockquote>
+      <div class="views" role="group" aria-label="Version shown">
+        <button type="button" data-view="old" aria-pressed="false">February 2025</button>
+        <button type="button" data-view="new" aria-pressed="false">February 2026</button>
+        <button type="button" data-view="marked" aria-pressed="true">Changes marked</button>
+      </div>
+    </div>
+    <figcaption class="note"><b>Figure 1.</b> One of 392 material changes, from Microsoft&rsquo;s Frontier Governance Framework. The changelog reports it as &ldquo;Adjusting the update cadence to align with regulatory obligations&rdquo;. A reader learns the topic, and has to compare the two texts to learn that six months became twelve.</figcaption>
+  </figure>
+</section>
+
+<section class="wide coded" aria-labelledby="h-code">
+  <div>
+    <h2 id="h-code">How a change is coded</h2>
+    <p>A change is material when it alters the scope of a commitment, its threshold, the actor, the strength of the obligation, what is disclosed or the consequence. Each material change then receives one of three codes.</p>
+    <dl>
+      <div><dt><i class="bar T"></i>Spelled out</dt><dd>The account names the commitment or its class, and the direction in which it moved.</dd></div>
+      <div><dt><i class="bar P"></i>Topic only</dt><dd>The account names the subject and leaves the reader to find the change.</dd></div>
+      <div><dt><i class="bar N"></i>Not mentioned</dt><dd>The account does not identify the change, even by topic. Generic lines such as &ldquo;clarified language throughout&rdquo; do not count.</dd></div>
+    </dl>
+    <p>The strict rate counts the last two as silent. The lenient rate counts only the last.</p>
+  </div>
+  <figure>
+    <video id="loop" autoplay muted loop playsinline poster="media/poster.jpg" width="1080" height="1350" aria-label="Three passages from safety frameworks change between versions, and the developer's account of each appears beside it. One is spelled out, one is named by topic only and one is not mentioned. All 392 changes then sort into 140 spelled out, 134 topic only and 118 not mentioned.">
+      <source src="media/silent-revision-loop.mp4" type="video/mp4">
+    </video>
+    <figcaption class="note"><b>Figure 2.</b> Three passages, one for each code, followed by all 392 changes. We picked the passages for brevity. <button type="button" class="play" data-for="loop">Pause</button></figcaption>
+  </figure>
+</section>
+
+<section class="wide findings" aria-labelledby="h-find">
+  <h2 id="h-find">Findings</h2>
+  <p><b>The accounts identify about a third of what changed.</b> We traced 710 commitments across twelve of the nineteen consecutive pairs of versions. Eight of the twelve came with an account, and they hold 392 material changes. The accounts spell out 140 of them, name only the topic of 134 and leave out 118.</p>
+  <p class="note">Strict rate, 252 of 392, 64% (95% CI 59 to 69).<br>Lenient rate, 118 of 392, 30% (95% CI 26 to 35).<br>The other seven pairs sit outside these counts. Five of them carry a redline by Anthropic, which marks every change and scores zero by construction. We traced one of the five as a check (Table 1).</p>
+  <p><b>Weakenings are silent more often than strengthenings.</b> Between one version and the next, 306 commitments changed, and 230 of them were weakened, removed or relocated to a companion document or to recommendations. Where an account exists, 70% of these are silent under the strict rate, against 52% of the strengthenings. The difference has the same sign in seven of the eight pairs. Under the lenient rate the two are close, at 33% and 30%.</p>
+  <p class="note">Weakening share, 230 of 306, 75% <span class="nb">(95% CI 70 to 80)</span>. One strengthened row without an earlier text sits outside the 306.<br>Silent weakenings, 130 of 187. Silent strengthenings, 28 of 54. Fisher&rsquo;s exact test, <span class="nb"><i>p</i> = 0.022</span>, which ignores clustering within pairs and so overstates precision.</p>
+  <p><b>The form of the account shows no clear difference.</b> Prose announcements leave 70% of changes silent and itemised changelogs 61%, a gap that eight pairs cannot separate from chance. The rate tends to fall as an account lists more separate items, and eight pairs cannot settle that either.</p>
+  <p class="note">Permutation test on form, <span class="nb"><i>p</i> = 0.13</span>. Rank correlation with the strict rate, &minus;0.58 for the number of items and &minus;0.24 for the length in words.</p>
+</section>
+
+<section class="wide" aria-labelledby="h-all">
+  <div class="intro">
+    <h2 id="h-all">Every change, line by line</h2>
+    <p>Each bar is one material change, in the order of the document and scaled to the length of its passage. Select a bar to read both versions beside the account.</p>
+  </div>
+  <div class="tools">
+    <fieldset id="filter">
+      <legend>Show</legend>
+      <label><input type="radio" name="f" value="all" checked><span>all changes</span></label>
+      <label><input type="radio" name="f" value="WXL"><span>weakened, removed or relocated</span></label>
+      <label><input type="radio" name="f" value="S"><span>strengthened</span></label>
+      <label><input type="radio" name="f" value="A"><span>added</span></label>
+    </fieldset>
+    <p id="tally" aria-live="polite">252 of 392 are silent under the strict rate, 64% (95% CI 59 to 69).</p>
+  </div>
+  <div class="ledger">
+    <div id="revs"><noscript><p>The interactive ledger needs JavaScript. The <a href="https://github.com/louisyzhu/frontier-safety-framework-corpus/blob/main/coding/tracing_FINAL_v3.csv">coding sheet</a> holds the same passages.</p></noscript></div>
+    <div class="pane" id="pane" role="region" aria-label="Selected change" tabindex="0"></div>
+  </div>
+  <p class="note under"><b>Figure 3.</b> All 480 material changes in twelve revisions. Passages are quoted from the archived versions for verification and remain the property of their publishers. Naver&rsquo;s 2024 version is public only as a summary, so that pair overcounts additions. We searched for an xAI account up to September 2026 and found none. Long passages are shortened as in the coding sheet, and the words of an account appear where the sheet records them.</p>
+</section>
+
+<section class="wide" aria-labelledby="h-duty">
+  <div class="cols">
+    <div>
+      <h2 id="h-duty">What the rules require</h2>
+      <p>California&rsquo;s Transparency in Frontier Artificial Intelligence Act requires a large developer that materially modifies its framework to publish the new version with a justification within thirty days. The EU Code of Practice has signatories accompany each update with a changelog that states how and why the framework changed. An account written at the level of topics can satisfy both.</p>
+      <p>We propose an enumeration duty. A developer would list each material change to a commitment, with its direction, in a form that a reader can check against the text. A redline marks every change, although it can leave the direction for the reader to work out, as it does for two of the five changes in Table 1.</p>
+    </div>
+    <div>
+      <table>
+        <caption class="note"><b>Table 1.</b> The five material changes between versions 3.0 and 3.1 of Anthropic&rsquo;s Responsible Scaling Policy, for which the developer published a redline and two written accounts. Anthropic describes the last one as a clarification of what version 3.0 already meant.</caption>
+        <thead><tr><th scope="col">Change</th><th scope="col">Redline</th><th scope="col">Written accounts</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Threshold for automated AI research and development</th><td><i class="bar T"></i>marked</td><td><i class="bar T"></i>spelled out</td></tr>
+          <tr><th scope="row">Internal models that a Risk Report covers</th><td><i class="bar T"></i>marked</td><td class="r"><i class="bar N"></i>not mentioned</td></tr>
+          <tr><th scope="row">Internal reviewers of a Risk Report</th><td><i class="bar T"></i>marked</td><td class="r"><i class="bar P"></i>topic only</td></tr>
+          <tr><th scope="row">Trigger for an external review</th><td><i class="bar T"></i>marked</td><td><i class="bar T"></i>spelled out</td></tr>
+          <tr><th scope="row">Statement on pausing in cases not covered</th><td><i class="bar T"></i>marked</td><td><i class="bar T"></i>spelled out</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wide" aria-labelledby="h-lim">
+  <div class="cols">
+    <div>
+      <h2 id="h-lim">What the rate leaves open</h2>
+      <p>Silence describes the public record and carries no claim about motive. A Claude model made the first pass of the coding. We adjudicated 244 of the 710 rows one by one, accepted the rest after a spot-check, and then re-examined the 249 rows on which re-runs disagreed. No other person coded the changes. Anthropic, which makes Claude, is one of the developers in the corpus.</p>
+      <p>Language models also ran the reliability checks. On a stratified sample, two further Claude models matched our three-way code in 76% of cases, with a Krippendorff&rsquo;s &alpha; of 0.59 and 0.60 against the usual floor of 0.667. They matched the lenient split in 94%. The corpus holds no comparison with other regulated standards, so we cannot say whether 64% is high.</p>
+    </div>
+    <div id="cite">
+      <h2>Paper, corpus and citation</h2>
+      <ul>
+        <li><a href="https://arxiv.org/abs/2609.08789">Paper</a> on arXiv, 2609.08789</li>
+        <li><a href="https://github.com/louisyzhu/frontier-safety-framework-corpus">Corpus, codebook and code</a> on GitHub</li>
+        <li><a href="https://doi.org/10.5281/zenodo.22670700">Archived release</a> on Zenodo</li>
+      </ul>
+      <pre id="bib" tabindex="0">@misc{zhu2026silent,
+  title = {Silent Revision: Measuring Undisclosed Change in the Safety Frameworks of Frontier {AI} Developers},
+  author = {Zhu, Louis Yiven},
+  year = {2026},
+  eprint = {2609.08789},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CY}
+}</pre>
+      <button type="button" class="copy" data-copy="bib">Copy BibTeX</button>
+    </div>
+  </div>
+</section>
+</main>
+<script src="ledger.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
