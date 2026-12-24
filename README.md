@@ -17,7 +17,7 @@ Release v2.0 accompanies version 2 of the paper. The coding was checked three fu
 
 - The first pass was re-run three times on all 710 rows, and the 249 rows on which any run disagreed with an adjudicated code were re-examined against the texts.
 - Fresh coders re-coded those 249 rows blind, and each of the 92 disagreements was adjudicated against the texts. 37 rows changed.
-- Two model coders of a different model family coded the 50-unit sample from the coder package alone.
+- Two other Claude models, Claude Opus 5.5 and Claude Sonnet 5.5, coded the 50-unit sample from the coder package alone.
 
 The strict silent revision rate moved from 0.67 to 0.64 and the lenient rate from 0.53 to 0.30, because many changes the first analysis coded silent are accounts that name the class of change without identifying it. The difference between narrative and itemised accounts that version 1 reported is no longer distinguishable from chance. The direction findings hold. `ERRATA.md` records each correction, and the v1.0 sheet is kept unchanged in `coding/archive/`.
 
@@ -92,7 +92,7 @@ The pipeline had six stages. `coding/METHODS_NOTE.md` states each as executed.
 3. **First-pass coding.** Tracing and coding of outcome, materiality and announcement status was performed with language-model assistance under codebook version 0.1, producing 710 rows with verbatim text from both versions, a rationale and a confidence grade. Every quoted field was verified mechanically against the corpus text (2,130 checks). Version 0.2, frozen the next day, settled six questions the first pass raised.
 4. **Adjudication.** 244 rows were adjudicated individually from the passages, the account and the codebook; the remaining 466 were accepted after a spot-check of 45 produced one change.
 5. **Re-runs and re-examination.** The first pass was re-run three times on all 710 rows under version 0.2 (`coding/reruns/`). Every row on which any run disagreed with an adjudicated code, 249 rows, was re-examined against the texts under four readings fixed in advance (stated in the paper's codebook appendix), with a decision and a reason recorded per row.
-6. **Blind re-coding and review.** Fresh model instances re-coded the 249 rows with the documents, the account and the fixed readings but no code (`coding/blind_recoding/`). Each of the 92 disagreements was adjudicated against the texts; 37 rows changed. Two further model coders of a different model family then coded the 50-unit sample from the coder package alone (`coding/second_coder_returns/`).
+6. **Blind re-coding and review.** Fresh model instances re-coded the 249 rows with the documents, the account and the fixed readings but no code (`coding/blind_recoding/`). Each of the 92 disagreements was adjudicated against the texts; 37 rows changed. Two other Claude models, Claude Opus 5.5 and Claude Sonnet 5.5, then coded the 50-unit sample from the coder package alone (`coding/second_coder_returns/`).
 
 No human coded independently of the author. The coder package is released so that a reader can supply that check.
 
